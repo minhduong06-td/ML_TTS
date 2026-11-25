@@ -9,19 +9,16 @@
 !/data/en_ljspeech/clean_metadata.csv
 !/data/en_ljspeech/wavs.txt
 
-# Runs: only the English download pointers
+# Runs: only the download pointers, the artifacts stay local
 /vits_runs/*
 !/vits_runs/en.txt
-!/vits_runs/en/
-/vits_runs/en/*
-!/vits_runs/en/en_ljspeech_vits_real/
-/vits_runs/en/en_ljspeech_vits_real/*
-!/vits_runs/en/en_ljspeech_vits_real/phoneme_cache.txt
-!/vits_runs/en/en_ljspeech_vits_real/en_ljspeech_vits_real-November-23-2026_11+57PM-0000000.txt
+!/vits_runs/vi.txt
 
-# Vietnamese phase remains local
-/vits_engine/recipes/local/train_vits_vi.py
-/vits_engine/TTS/tts/utils/text/vietnamese/
+# Vietnamese dataset: metadata and download pointer only
+!/data/vi_ljspeech/
+/data/vi_ljspeech/*
+!/data/vi_ljspeech/clean_metadata.csv
+!/data/vi_ljspeech/wavs.txt
 
 # Binary assets, model weights and caches
 *.wav
