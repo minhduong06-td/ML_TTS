@@ -1,0 +1,41 @@
+{
+  "metadata": "data/vi_ljspeech/clean_metadata.csv",
+  "counts": {
+    "records": 14711,
+    "valid_records": 14711,
+    "orphan_wavs": 0,
+    "invalid_columns": 0,
+    "invalid_ids": 0,
+    "duplicate_ids": 0,
+    "missing_wavs": 0,
+    "empty_text": 0,
+    "read_errors": 0
+  },
+  "wav_files": 14711,
+  "wav_headers_checked": 14711,
+  "header_errors": [],
+  "audio_format_mismatches": [],
+  "sample_rates": {
+    "24000": 14711
+  },
+  "channels": {
+    "1": 14711
+  },
+  "duration_seconds": {
+    "total": 100796.97600000053,
+    "min": 3.002,
+    "max": 14.986,
+    "bins": {
+      "5-<10s": 7773,
+      "1-<5s": 4668,
+      ">=10s": 2270
+    }
+  },
+  "normalized_text_characters": {
+    "min": 14,
+    "max": 340,
+    "mean": 106.24050030589355
+  },
+  "issues": [],
+  "orphan_wavs": []
+}
