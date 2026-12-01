@@ -98,10 +98,22 @@ class Synthesizer(nn.Module):
         lang = str(lang).lower().strip()
         if lang.startswith("en"):
             return "en"
+        if lang.startswith("vi"):
+            return "vi"
         return lang
+
+    @staticmethod
+    def _split_vi_sentences(text: str) -> list[str]:
+        text = re.sub(r"\s+", " ", text).strip()
+        if not text:
+            return []
+        parts = re.split(r"(?<=[.!?…;:])\s+", text)
+        return [part.strip() for part in parts if part.strip()]
 
     def split_into_sentences(self, text: str, language_name: str | None = None) -> list[str]:
         lang = self._normalize_language_tag(language_name or self.default_language_name)
+        if lang == "vi":
+            return self._split_vi_sentences(text)
         return self.seg.segment(text)
 
     def save_wav(self, wav: list[int] | torch.Tensor | np.ndarray, path: str, pipe_out=None) -> None:
