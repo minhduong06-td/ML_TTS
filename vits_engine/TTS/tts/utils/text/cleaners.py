@@ -11,6 +11,10 @@ _uroman = None
 def expand_abbreviations(text: str, lang: str = "en") -> str:
     if lang == "en":
         abbreviations = abbreviations_en
+    elif lang == "vi":
+        from .vietnamese.abbreviations import abbreviations_vi
+
+        abbreviations = abbreviations_vi
     else:
         msg = f"Language {lang} not supported in expand_abbreviations"
         raise ValueError(msg)
@@ -68,6 +72,23 @@ def uroman_cleaners(text: str) -> str:
     text = normalize_unicode(text)
     text = romanize(text)
     text = lowercase(text)
+    text = collapse_whitespace(text)
+    return text
+
+
+def vietnamese_cleaners(text: str) -> str:
+    # The Vietnamese helpers are kept local to the Vietnamese phase. Importing
+    # them inside the function keeps them out of the English import path.
+    from .vietnamese.number_norm import normalize_numbers as vi_normalize_numbers
+    from .vietnamese.time_norm import expand_time_vietnamese
+
+    text = normalize_unicode(text)
+    text = lowercase(text)
+    text = expand_time_vietnamese(text)
+    text = vi_normalize_numbers(text)
+    text = expand_abbreviations(text, lang="vi")
+    text = replace_symbols(text, lang=None)
+    text = remove_aux_symbols(text)
     text = collapse_whitespace(text)
     return text
 
