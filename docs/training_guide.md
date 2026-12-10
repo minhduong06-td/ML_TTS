@@ -82,6 +82,56 @@ rate tags. Keep that output out of git.
   data_catalog.tests.test_metadata data_catalog.tests.test_audio
 ```
 
+## Vietnamese baseline
+
+The Vietnamese phase mirrors the English layout with its own dataset, config,
+recipe and reports:
+
+```
+data/vi_ljspeech/clean_metadata.csv      id|text|normalized, 14,711 lines
+data/vi_ljspeech/wavs/                   24,000 Hz mono, 100,797 s of audio
+vits_engine/configs/vits_vi.json         24 kHz, vietnamese_cleaners, eSpeak vi
+vits_engine/recipes/local/train_vits_vi.py
+preprocessing/tests/test_text_vi.py
+evaluation/reports/baseline_vi.md
+data_catalog/reports/dataset_analysis_vi.md
+```
+
+Dataset and run archives are linked from `data/vi_ljspeech/wavs.txt` and
+`vits_runs/vi.txt`; audio, checkpoint and cache stay local.
+
+Check the metadata and the WAV headers. `--sample-rate` has to be passed
+because the tool defaults to the English 22,050 Hz:
+
+```bash
+./tts/bin/python -m data_catalog.analyze_dataset \
+  --metadata data/vi_ljspeech/clean_metadata.csv \
+  --wav-dir data/vi_ljspeech/wavs --sample-rate 24000
+```
+
+Train, restore and continue use the same flags as the English recipe:
+
+```bash
+./tts/bin/python vits_engine/recipes/local/train_vits_vi.py --run_name vi_ljspeech_vits_real
+./tts/bin/python vits_engine/recipes/local/train_vits_vi.py \
+  --restore_path <run>/best_model.pth --restore_config <run>/config.json \
+  --run_name vi_ljspeech_vits_ft
+./tts/bin/python vits_engine/recipes/local/train_vits_vi.py --continue_path <run>
+```
+
+Synthesize and evaluate:
+
+```bash
+run=vits_runs/vi/vi_ljspeech_vits_real/vi_ljspeech_vits_real-December-10-2026_02+39AM-cd47a1e
+./tts/bin/python inference/synthesize.py \
+  --text "Xin chào mọi người, chúng tôi là nhóm 11." \
+  --checkpoint "$run/best_model.pth" --config "$run/config.json" \
+  --output vits_runs/vi/evaluation/team11.wav --device cpu
+./tts/bin/python evaluation/evaluate.py audio vits_runs/vi/evaluation/team11.wav
+./tts/bin/python evaluation/evaluate.py events "$run" vits_runs/vi/evaluation/tensorboard
+./tts/bin/python -m unittest preprocessing.tests.test_text_vi
+```
+
 ## License
 
 `vits_engine/TTS` is Coqui TTS code, MPL-2.0. There was no license file in this
