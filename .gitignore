@@ -1,5 +1,6 @@
 /tts/
-/web/
+/web/output/
+/web/runtime/
 /tree.md
 
 # Dataset: only English metadata and download pointer
