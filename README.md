@@ -38,6 +38,13 @@ voice per checkpoint.
 | Hello everybody, we are team 11 | [`en_demo_team11.wav`](assets/en_demo_team11.wav) |
 | Ha Noi university of science and technology is the best university of the world | [`en_demo_hust.wav`](assets/en_demo_hust.wav) |
 
+Vietnamese checkpoint, 24 kHz:
+
+| Sentence | Recording |
+|---|---|
+| Xin chào mọi người, chúng tôi là nhóm 11. | [`vi_demo_nhom11.wav`](assets/vi_demo_nhom11.wav) |
+| Đại học Bách khoa Hà Nội là trường đại học tốt nhất thế giới. | [`vi_demo_bk.wav`](assets/vi_demo_bk.wav) |
+
 To record new samples, start the local web demo and open it in the browser:
 
 ```bash
@@ -55,6 +62,10 @@ for the samples above are the middle column:
 | `length_scale` | `1.0` | 0.70 - 1.80, step 0.05 | Duration scaling. Above 1.0 the voice gets slower and the clip longer, below 1.0 faster. |
 | `noise_scale` | `0.67` | 0.10 - 1.20, step 0.01 | Randomness of the acoustic sampling. Low values give a flatter, more monotone voice, high values more variation and more risk of artefacts. |
 | `noise_scale_dp` | `0.8` | 0.10 - 1.20, step 0.05 | Randomness of the duration predictor. It changes the rhythm and the pauses, not the timbre. |
+
+The Vietnamese checkpoint stores its own inference defaults: `length_scale` 1.0,
+`inference_noise_scale` 0.35 and `inference_noise_scale_dp` 0.6. The page sliders
+still start from the values above.
 
 ```bash
 run=vits_runs/en/en_ljspeech_vits_real/en_ljspeech_vits_real-November-23-2026_11+57PM-0000000
@@ -106,4 +117,16 @@ run=vits_runs/en/en_ljspeech_vits_real/en_ljspeech_vits_real-November-23-2026_11
   --config "$run/config.json" \
   --output vits_runs/en/evaluation/team11.wav \
   --device cpu
+```
+
+### Vietnamese
+
+The Vietnamese baseline has its own dataset, config and recipe; the full
+walkthrough is in `docs/training_guide.md` (`Vietnamese baseline`).
+
+```bash
+./tts/bin/python vits_engine/recipes/local/train_vits_vi.py --run_name vi_ljspeech_vits_real
+
+run=vits_runs/vi/vi_ljspeech_vits_real/vi_ljspeech_vits_real-December-10-2026_02+39AM-cd47a1e
+./tts/bin/python inference/synthesize.py --text "Xin chào mọi người, chúng tôi là nhóm 11." --checkpoint "$run/best_model.pth" --config "$run/config.json" --output vits_runs/vi/evaluation/team11.wav --device cpu
 ```
